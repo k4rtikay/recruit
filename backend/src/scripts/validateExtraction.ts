@@ -1,4 +1,5 @@
 import type { ResumeExtraction } from "../schemas/ai.schema.js";
+import type { IndexedResumeLine } from "./buildChunks.js";
 
 export type ExtractionValidationResult = {
     valid: boolean;
@@ -11,7 +12,7 @@ export type ExtractionValidationResult = {
 };
 
 export function validateExtraction(
-    lines: readonly string[],
+    lines: readonly IndexedResumeLine[],
     extraction: ResumeExtraction,
 ): ExtractionValidationResult {
     const errors: string[] = [];

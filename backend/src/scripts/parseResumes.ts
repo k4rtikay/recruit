@@ -2,7 +2,7 @@ import { getDocumentProxy } from "unpdf";
 import path from "node:path";
 import fs from "node:fs/promises";
 import { extractResumeStructure } from "../services/ai.service.js";
-import { buildChunks } from "./buildChunks.js";
+import { buildChunks, type IndexedResumeLine } from "./buildChunks.js";
 import { validateExtraction } from "./validateExtraction.js";
 
 type PdfTextItem = {
@@ -15,6 +15,8 @@ type PositionedText = {
     x: number;
     y: number;
 };
+
+type UnnumberedResumeLine = Omit<IndexedResumeLine, "lineNumber">;
 
 const defaultResumePath = path.join(
     import.meta.dirname,
@@ -55,23 +57,27 @@ function groupItemsByLine(items: PositionedText[]) {
     return groupedLines;
 }
 
-function mergeStrayCharacters(lines: string[]) {
-    const mergedLines: string[] = [];
+function mergeStrayCharacters(lines: UnnumberedResumeLine[]) {
+    const mergedLines: UnnumberedResumeLine[] = [];
 
     for (const line of lines) {
-        const normalizedLine = normalizeWhitespace(line);
+        const normalizedText = normalizeWhitespace(line.text);
 
-        if (!normalizedLine) {
+        if (!normalizedText) {
             continue;
         }
 
-        const previousLineIndex = mergedLines.length - 1;
-        const isStrayCharacter = /^[a-z0-9]$/i.test(normalizedLine);
+        const previousLine = mergedLines[mergedLines.length - 1];
+        const isStrayCharacter = /^[a-z0-9]$/i.test(normalizedText);
 
-        if (isStrayCharacter && previousLineIndex >= 0) {
-            mergedLines[previousLineIndex] += normalizedLine;
+        if (
+            isStrayCharacter &&
+            previousLine &&
+            previousLine.page === line.page
+        ) {
+            previousLine.text += normalizedText;
         } else {
-            mergedLines.push(normalizedLine);
+            mergedLines.push({ ...line, text: normalizedText });
         }
     }
 
@@ -80,10 +86,17 @@ function mergeStrayCharacters(lines: string[]) {
 
 export async function parseResume(
     filePath = defaultResumePath,
-): Promise<string[]> {
+): Promise<IndexedResumeLine[]> {
     const buffer = await fs.readFile(filePath);
     const pdf = await getDocumentProxy(new Uint8Array(buffer));
-    const resumeLines: string[] = [];
+
+    if (pdf.numPages > 3) {
+        throw new Error(
+            `Resume has ${pdf.numPages} pages; the maximum supported length is 3 pages`,
+        );
+    }
+
+    const resumeLines: UnnumberedResumeLine[] = [];
 
     for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
         const page = await pdf.getPage(pageNumber);
@@ -98,25 +111,29 @@ export async function parseResume(
             }))
             .filter((item) => item.text.length > 0);
 
-        const pageLines = groupItemsByLine(positionedText).map((lineItems) =>
-            normalizeWhitespace(
+        const pageLines = groupItemsByLine(positionedText).map((lineItems) => ({
+            page: pageNumber,
+            text: normalizeWhitespace(
                 lineItems
                     .sort((first, second) => first.x - second.x)
                     .map((item) => item.text)
                     .join(" "),
             ),
-        );
+        }));
 
         resumeLines.push(...pageLines);
     }
 
-    return mergeStrayCharacters(resumeLines);
+    return mergeStrayCharacters(resumeLines).map((line, index) => ({
+        ...line,
+        lineNumber: index + 1,
+    }));
 }
 
 export async function run(filePath = defaultResumePath) {
     const lines = await parseResume(filePath);
     const numberedResume = lines
-        .map((line, index) => `${index + 1}. ${line}`)
+        .map((line) => `${line.lineNumber}. ${line.text}`)
         .join("\n");
 
     const extraction = await extractResumeStructure(numberedResume);
