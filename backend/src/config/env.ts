@@ -9,6 +9,7 @@ export const envSchema = z.object({
     PORT: z.coerce.number().default(5000),
     DATABASE_URL: z.string().url("Must be a valid connection string"),
     GROQ_API_KEY_RESUME_PARSER: z.string().min(1, "Groq API key is required"),
+    GEMINI_API_KEY: z.string().min(1, "Gemini API key is required"),
 });
 
 const parsedEnv = envSchema.safeParse(process.env);
