@@ -1,3 +1,4 @@
+import { GoogleGenAI } from "@google/genai";
 import { Groq } from "groq-sdk";
 import { ResumeExtractionSchema } from "../schemas/ai.schema.js";
 import { env } from "../config/env.js";
@@ -5,6 +6,9 @@ import { env } from "../config/env.js";
 const groq = new Groq({
     apiKey: env.GROQ_API_KEY_RESUME_PARSER,
 });
+const google = new GoogleGenAI({ apiKey: env.GEMINI_API_KEY });
+
+const EMBEDDING_DIMENSIONS = 768;
 
 const SYSTEM_PROMPT = `
 You are a deterministic data extraction engine for resume parsing.
@@ -39,6 +43,45 @@ You must respond ONLY with a valid JSON object matching this exact schema, with 
 
 All line numbers must be integers greater than or equal to 1.
 `;
+
+export async function embedBatch(texts: string[]): Promise<number[][]> {
+    if (texts.length === 0) {
+        return [];
+    }
+
+    const response = await google.models.embedContent({
+        model: "gemini-embedding-001",
+        contents: texts,
+        config: {
+            taskType: "RETRIEVAL_DOCUMENT",
+            outputDimensionality: EMBEDDING_DIMENSIONS,
+        },
+    });
+
+    const vectors = (response.embeddings ?? []).map((embedding, index) => {
+        const vector = embedding.values;
+
+        if (!vector) {
+            throw new Error(`Embedding response ${index} has no vector values`);
+        }
+
+        if (vector.length !== EMBEDDING_DIMENSIONS) {
+            throw new Error(
+                `Embedding response ${index} has ${vector.length} dimensions; expected ${EMBEDDING_DIMENSIONS}`,
+            );
+        }
+
+        return vector;
+    });
+
+    if (vectors.length !== texts.length) {
+        throw new Error(
+            `Embedding response returned ${vectors.length} vectors for ${texts.length} inputs`,
+        );
+    }
+
+    return vectors;
+}
 
 export async function extractResumeStructure(numberedText: string) {
     const response = await groq.chat.completions.create({
