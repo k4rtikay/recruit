@@ -11,11 +11,11 @@ import { relations } from "drizzle-orm/_relations";
 export const resumes = pgTable("resume", {
     id: uuid("id").defaultRandom().primaryKey(),
     fileName: text("file_name").notNull(),
-    filePath: text("file_path").notNull(),
     fileHash: text("file_hash").unique().notNull(),
     createdAt: timestamp("created_at").notNull().defaultNow(),
     updatedAt: timestamp("updated_at").notNull().defaultNow(),
     candidateName: text("candidate_name").notNull(),
+    status: text("status").notNull(),
 });
 
 export const resumeChunks = pgTable("resume_chunks", {
@@ -27,11 +27,12 @@ export const resumeChunks = pgTable("resume_chunks", {
     createdAt: timestamp("created_at").notNull().defaultNow(),
     updatedAt: timestamp("updated_at").notNull().defaultNow(),
     chunkIndex: integer("chunk_index").notNull(),
+    section: text("section").notNull(),
     start_index: integer("start_index").notNull(),
     end_index: integer("end_index").notNull(),
     page: integer("page").notNull(),
     redactedText: text("redacted_text").notNull(),
-    embedding: vector("embedding", { dimensions: 768 }),
+    embedding: vector("embedding", { dimensions: 768 }).notNull(),
     entryLabel: text("entry_label"),
 });
 
