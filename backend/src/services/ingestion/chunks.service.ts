@@ -1,4 +1,4 @@
-import type { ResumeExtraction } from "../schemas/ai.schema.js";
+import type { ResumeExtraction } from "../../schemas/ai.schema.js";
 
 export type IndexedResumeLine = {
     lineNumber: number;

@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { db } from "./index.js";
 import { resumeChunks, resumes } from "./schema.js";
-import type { EmbeddedResumeChunk } from "../scripts/embedChunks.js";
+import type { EmbeddedResumeChunk } from "../services/ingestion/embed.service.js";
 
 export type SaveResumeInput = {
     fileHash: string;

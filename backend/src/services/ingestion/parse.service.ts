@@ -1,9 +1,5 @@
 import { getDocumentProxy } from "unpdf";
-import path from "node:path";
-import fs from "node:fs/promises";
-import { extractResumeStructure } from "../services/ai.service.js";
-import { buildChunks, type IndexedResumeLine } from "./buildChunks.js";
-import { validateExtraction } from "./validateExtraction.js";
+import type { IndexedResumeLine } from "./chunks.service.js";
 
 type PdfTextItem = {
     str?: string;
@@ -18,10 +14,6 @@ type PositionedText = {
 
 type UnnumberedResumeLine = Omit<IndexedResumeLine, "lineNumber">;
 
-const defaultResumePath = path.join(
-    import.meta.dirname,
-    "../../storage/resumes/sample-1.pdf",
-);
 const lineYTolerance = 2;
 
 function normalizeWhitespace(text: string) {
@@ -85,10 +77,10 @@ function mergeStrayCharacters(lines: UnnumberedResumeLine[]) {
 }
 
 export async function parseResume(
-    filePath = defaultResumePath,
+    bytes: Uint8Array,
 ): Promise<IndexedResumeLine[]> {
-    const buffer = await fs.readFile(filePath);
-    const pdf = await getDocumentProxy(new Uint8Array(buffer));
+    // pdf.js can detach the buffer it is given; copy so the caller's bytes stay usable
+    const pdf = await getDocumentProxy(new Uint8Array(bytes));
 
     if (pdf.numPages > 3) {
         throw new Error(
@@ -129,36 +121,3 @@ export async function parseResume(
         lineNumber: index + 1,
     }));
 }
-
-export async function run(filePath = defaultResumePath) {
-    const lines = await parseResume(filePath);
-    const numberedResume = lines
-        .map((line) => `${line.lineNumber}. ${line.text}`)
-        .join("\n");
-
-    const extraction = await extractResumeStructure(numberedResume);
-
-    if (!extraction) {
-        return null;
-    }
-
-    const validation = validateExtraction(lines, extraction);
-
-    if (!validation.valid) {
-        console.error("Resume extraction contains invalid line ranges:", {
-            checks: validation.checks,
-            errors: validation.errors,
-        });
-        return null;
-    }
-
-    return buildChunks(lines, extraction);
-}
-
-run()
-    .then((chunkedResume) => {
-        if (chunkedResume) {
-            console.dir(chunkedResume, { depth: null });
-        }
-    })
-    .catch((error) => console.error("Failed to process resume:", error));

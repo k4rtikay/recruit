@@ -1,5 +1,5 @@
-import type { ResumeExtraction } from "../schemas/ai.schema.js";
-import type { IndexedResumeLine } from "./buildChunks.js";
+import type { ResumeExtraction } from "../../schemas/ai.schema.js";
+import type { IndexedResumeLine } from "./chunks.service.js";
 
 export type ExtractionValidationResult = {
     valid: boolean;

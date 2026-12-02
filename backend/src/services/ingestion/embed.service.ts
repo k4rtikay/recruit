@@ -1,5 +1,5 @@
-import { embedBatch } from "../services/ai.service.js";
-import type { BuiltResumeChunk } from "./buildChunks.js";
+import { embedBatch } from "../ai.service.js";
+import type { BuiltResumeChunk } from "./chunks.service.js";
 
 export type EmbeddableChunkDraft = BuiltResumeChunk & {
     redactedText: string;
