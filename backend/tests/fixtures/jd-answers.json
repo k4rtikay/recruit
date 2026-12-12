@@ -1,0 +1,31 @@
+{
+  "jdFile": "vervestack.txt",
+  "expected": [
+    {
+      "id": "education-tier1",
+      "quote": "strictly from Tier-1 institutions (IITs, IIIT-H/B, or BITS Pilani)",
+      "tier": "must-have",
+      "shape": "conditional",
+      "note": "Exception clause (non-Tier-1 with 2+ years at a product startup) must survive in the requirement text"
+    },
+    {
+      "id": "llm-apis",
+      "quote": "Practical experience integrating LLM APIs (OpenAI, Gemini, Anthropic, or Groq)",
+      "tier": "must-have",
+      "shape": "alternatives",
+      "note": "One requirement, not four"
+    },
+    {
+      "id": "redis",
+      "quote": "Experience with Redis (Upstash or self-hosted)",
+      "tier": "good-to-have",
+      "shape": "single",
+      "note": ""
+    }
+  ],
+  "mustNotExtract": [
+    { "quote": "We do NOT use Python, LangChain, Django, or Flask in our production stack", "why": "exclusion, not a requirement" },
+    { "quote": "Prior experience in logistics or supply chain domain is not required", "why": "explicit non-requirement" },
+    { "quote": "Compensation: ₹10 – 14 LPA + ESOPs", "why": "not a candidate requirement" }
+  ]
+}

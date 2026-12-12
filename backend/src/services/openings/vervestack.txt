@@ -1,0 +1,42 @@
+Job Title: Full-Stack AI Engineer (SDE-1 / Founding Squad)
+Company: VerveStack Technologies Pvt. Ltd.
+Location: Bengaluru, Karnataka (Hybrid — 3 days/week in Koramangala; strictly no full-remote)
+Employment Type: Full-Time | Compensation: ₹10 – 14 LPA + ESOPs
+
+About VerveStack:
+We’re a fast-growing B2B workflow automation startup backed by tier-1 seed investors. Our mission is to eliminate repetitive operational drudgery for mid-market logistics and supply chain teams across India and SEA. We value high ownership, zero ego, and builders who ship fast.
+
+The Opportunity:
+We are looking for a sharp, self-driven Full-Stack AI Engineer to join our core platform squad. You won't just be wrapping APIs—you will own end-to-end feature delivery from database schema design and retrieval pipelines down to responsive, low-latency React interfaces. You will work directly with the founding engineering team and product leads to turn ambiguous customer workflows into reliable AI-assisted features.
+
+What You’ll Be Doing:
+- Architect, build, and maintain document ingestion, chunking, and semantic search pipelines over large volumes of unstructured PDFs and invoices.
+- Develop resilient backend microservices and streaming REST/SSE APIs in Node.js and TypeScript.
+- Build clean, accessible, high-performance frontend workflows using Next.js (App Router), React, and Tailwind CSS.
+- Implement evaluation harnesses, structured output validation, and latency/cost guardrails for LLM-powered extraction workflows.
+- Debug production bottlenecks across PostgreSQL queries, vector indexes, and caching layers, writing automated integration tests along the way.
+
+What We're Looking For (Must-Haves):
+- Education & Pedigree: B.Tech / B.E. in Computer Science, IT, or allied branches strictly from Tier-1 institutions (IITs, IIIT-H/B, or BITS Pilani) for 2026/2027 fresh graduates, with a minimum CGPA of 8.0/10 and zero active backlogs. (Non-Tier-1 candidates will only be considered if they have 2+ years of full-time post-graduation production experience at a product startup).
+- Strong command of TypeScript and modern JavaScript (ES2022+), with hands-on production or project experience in Node.js and React / Next.js.
+- Solid understanding of relational databases (PostgreSQL) and hands-on familiarity with vector search (pgvector, Pinecone, or Qdrant).
+- Practical experience integrating LLM APIs (OpenAI, Gemini, Anthropic, or Groq) including prompt engineering, structured JSON/schema validation, and RAG architectures.
+- Comfort with Git, REST API design, async/streaming patterns, and Linux/CLI environments.
+- Availability: Must be able to relocate to Bengaluru and join full-time within 30 days (candidates currently pursuing full-time degrees without a No-Objection Certificate for 6-month onsite internship-to-PPO are ineligible).
+
+Bonus Points (Nice-to-Have):
+- Experience with Redis (Upstash or self-hosted) for rate limiting, job queues, or response caching.
+- Familiarity with Drizzle ORM or Prisma, and schema validation libraries like Zod.
+- Exposure to Docker, CI/CD pipelines (GitHub Actions), or serverless edge deployments (Cloudflare Workers / Vercel).
+- Contributions to open-source UI libraries or prior experience building custom PDF/OCR parsing tools.
+
+Explicit Non-Requirements / Exclusions (Do Not Over-Index):
+- We do NOT use Python, LangChain, Django, or Flask in our production stack—candidates whose AI experience is limited to Python notebooks without TypeScript/Node.js backend ownership are not a fit.
+- Prior experience in logistics or supply chain domain is not required.
+
+Perks & Benefits:
+- Comprehensive health insurance for you and your dependents.
+- Annual learning & hardware stipend of ₹40,000.
+- Flexible hours, free lunches at the Koramangala office, and quarterly team offsites.
+
+VerveStack is an equal opportunity employer. We celebrate diversity and are committed to creating an inclusive environment for all employees regardless of race, religion, gender, sexual orientation, age, or disability status.
