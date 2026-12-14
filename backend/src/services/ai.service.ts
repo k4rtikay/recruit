@@ -44,7 +44,14 @@ You must respond ONLY with a valid JSON object matching this exact schema, with 
 All line numbers must be integers greater than or equal to 1.
 `;
 
-export async function embedBatch(texts: string[]): Promise<number[][]> {
+export type EmbeddingTaskType =
+    | "RETRIEVAL_DOCUMENT"
+    | "RETRIEVAL_QUERY";
+
+export async function embedBatch(
+    texts: string[],
+    taskType: EmbeddingTaskType = "RETRIEVAL_DOCUMENT",
+): Promise<number[][]> {
     if (texts.length === 0) {
         return [];
     }
@@ -53,7 +60,7 @@ export async function embedBatch(texts: string[]): Promise<number[][]> {
         model: "gemini-embedding-001",
         contents: texts,
         config: {
-            taskType: "RETRIEVAL_DOCUMENT",
+            taskType,
             outputDimensionality: EMBEDDING_DIMENSIONS,
         },
     });
